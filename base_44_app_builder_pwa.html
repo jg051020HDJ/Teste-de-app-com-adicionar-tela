@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Web App</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#007bff">
+</head>
+<body>
+    <h1>Parabéns! Isso é um PWA.</h1>
+    <button id="btnInstalar" style="display:none;">Instalar App</button>
+
+    <script>
+        // Registrar o Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+
+        // Lógica para mostrar o botão de instalar
+        let triggerPrompt;
+        const btn = document.getElementById('btnInstalar');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            triggerPrompt = e;
+            btn.style.display = 'block'; // Mostra o botão só quando o navegador permitir
+        });
+
+        btn.addEventListener('click', () => {
+            triggerPrompt.prompt();
+            btn.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
